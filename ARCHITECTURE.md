@@ -11,6 +11,40 @@ MCP tools ───┼──► services ──► PostgreSQL
 Genie ───────┘  (Genie reaches services only through the MCP tools)
 ```
 
+## System diagram
+
+```mermaid
+flowchart LR
+  B[Browser: Next.js on Vercel] -->|REST and SSE| API[Express backend on Render]
+  X[External MCP client] -->|/mcp, bearer token| API
+  API --> G[Genie agent]
+  G -->|MCP tools| M[MCP server]
+  G --> L[Gemini]
+  G --> W[Open-Meteo weather]
+  API --> S[Services: catalog, cart, orders, guardrails]
+  M --> S
+  S --> DB[(PostgreSQL on Neon)]
+```
+
+## Data model
+
+```mermaid
+erDiagram
+  users ||--o| carts : has
+  users ||--o{ addresses : saves
+  users ||--o{ api_tokens : owns
+  users ||--o{ orders : places
+  users ||--o{ confirmations : previews
+  users ||--o{ genie_conversations : chats
+  restaurants ||--o{ dishes : serves
+  restaurants ||--o{ orders : receives
+  carts ||--o{ cart_items : contains
+  carts ||--o{ confirmations : "previewed as"
+  dishes ||--o{ cart_items : "added as"
+  confirmations ||--o| orders : "becomes at most one"
+  orders ||--o{ order_items : contains
+```
+
 ## Components
 
 **Services (`backend/src`)**
