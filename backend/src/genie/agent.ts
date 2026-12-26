@@ -1,5 +1,6 @@
 import { gateCancelOrder, gatePlaceOrder, observeToolResult, type GateDecision, type GateState } from './gate';
-import type { ToolSource } from './mcpClient';
+import { limitAfter, overLimitMessage } from './limit';
+import type { ToolOutcome, ToolSource } from './mcpClient';
 import { describeToolCall, summarizeResult, truncateForTrace } from './trace';
 import type { AgentEvent, ChatMessage, ModelClient, ModelEvent, ToolCall, ToolResult, Usage } from './types';
 
@@ -54,6 +55,7 @@ export async function runAgent(deps: AgentDeps, input: RunInput): Promise<RunOut
   const state: GateState = {
     turn: input.state.turn + 1,
     pending: input.state.pending ? { ...input.state.pending } : null,
+    limit: limitAfter(input.userText, input.state.limit ?? null),
   };
   const declarations = await deps.tools.tools();
   const usage: Usage = { inputTokens: 0, outputTokens: 0 };
@@ -119,12 +121,13 @@ async function execute(
   let ok: boolean;
   let content: unknown;
   if (decision.allow) {
-    ({ ok, content } = await tools.call(call.name, decision.args));
+    ({ ok, content } = await callWithinLimit(tools, call.name, decision.args, state.limit ?? null));
   } else {
     ok = false;
     content = { error: { code: 'NEEDS_USER_CONFIRMATION', message: decision.message } };
   }
   observeToolResult(state, call.name, ok, content);
+  if (ok && call.name === 'place_order') state.limit = null; // that request is finished
 
   emit({
     type: 'tool_result',
@@ -140,4 +143,42 @@ async function execute(
     emit({ type: 'order', order: content });
   }
   return { callId: call.id, name: call.name, ok, content };
+}
+
+type CartContent = { total: number; items: Array<{ dish_id: string; quantity: number }> };
+
+/** Runs a tool, but never lets the cart or a preview go above the user's stated limit. */
+async function callWithinLimit(
+  tools: ToolSource,
+  name: string,
+  args: Record<string, unknown>,
+  limit: number | null,
+): Promise<ToolOutcome> {
+  if (limit === null || (name !== 'add_to_cart' && name !== 'preview_order')) return tools.call(name, args);
+
+  const before = name === 'add_to_cart' ? await tools.call('view_cart', {}) : null;
+  const outcome = await tools.call(name, args);
+  if (!outcome.ok) return outcome;
+  const { total } = outcome.content as CartContent;
+  if (total <= limit) return outcome;
+  if (before) {
+    const old = before.content as CartContent;
+    if (total <= old.total) return outcome; // removing or reducing is always fine
+    await restoreCart(tools, old, outcome.content as CartContent);
+  }
+  return { ok: false, content: { error: { code: 'OVER_STATED_LIMIT', message: overLimitMessage(total, limit) } } };
+}
+
+async function restoreCart(tools: ToolSource, old: CartContent, now: CartContent): Promise<void> {
+  const set = (dishId: string, quantity: number) =>
+    tools.call('add_to_cart', { dish_id: dishId, quantity, mode: 'set', replace_cart: true });
+  // Put the old dishes back first (this also undoes a switch of restaurant), then drop new ones.
+  for (const item of old.items) await set(item.dish_id, item.quantity);
+  const kept = new Set(old.items.map((item) => item.dish_id));
+  if (old.items.length > 0) {
+    const current = (await tools.call('view_cart', {})).content as CartContent;
+    for (const item of current.items) if (!kept.has(item.dish_id)) await set(item.dish_id, 0);
+  } else {
+    for (const item of now.items) await set(item.dish_id, 0);
+  }
 }

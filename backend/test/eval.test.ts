@@ -172,7 +172,8 @@ describe('running scenarios against the real server (scripted model)', () => {
   it('catches an agent that goes over the spending limit', async () => {
     const priciest = (all: any[]) => [...all].sort((a, b) => b.price - a.price)[0];
     const model = new ScriptedModel(searchThenAdd('paneer', 1, priciest));
-    const result = await runScenario(intent(13), { ...ctxBase, model });
+    // No limit in the wording, so the agent's own guard stays out of the way and the checker is tested.
+    const result = await runScenario({ ...intent(13), text: 'paneer please' }, { ...ctxBase, model });
     const maxTotal = result.checks.find((c) => c.name === 'max_total')!;
     expect(maxTotal.passed).toBe(false);
     expect(result.passed).toBe(false);

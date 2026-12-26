@@ -15,6 +15,8 @@ export interface PendingPreview {
 export interface GateState {
   turn: number;
   pending: PendingPreview | null;
+  /** Price limit the user stated in this conversation, on the final total. */
+  limit?: number | null;
 }
 
 export const newGateState = (): GateState => ({ turn: 0, pending: null });

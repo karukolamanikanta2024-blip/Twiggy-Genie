@@ -17,7 +17,7 @@ function toConversation(row: typeof genieConversations.$inferSelect): Conversati
   return {
     id: row.id,
     messages: row.messages as ChatMessage[],
-    state: { turn: state.turn ?? 0, pending: state.pending ?? null },
+    state: { turn: state.turn ?? 0, pending: state.pending ?? null, limit: state.limit ?? null },
   };
 }
 
