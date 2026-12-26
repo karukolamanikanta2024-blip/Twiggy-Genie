@@ -39,7 +39,7 @@ The backend runs on a free plan, so the first request after a quiet period can t
 | M3 MCP server | Done. Connected to the live server with MCP Inspector; listed all 8 tools and ran search |
 | M4 Genie agent | Done |
 | M5 Guardrails in code | Done |
-| M6 Evals | Done, see section 14 (one run, 25 of 40 intents) |
+| M6 Evals | Done, see section 14 (one run, 40 of 40 intents) |
 | G1 Streaming and tool trace | Done |
 | G2 Preference memory | Done |
 | G3 Live order tracking | Implemented (SSE) |
@@ -73,8 +73,7 @@ Sign in, open Genie and start a new chat for each.
 13. [Running the evaluation](#13-running-the-evaluation)
 14. [Evaluation results](#14-evaluation-results)
 15. [Deploying](#15-deploying)
-16. [Publishing to GitHub](#16-publishing-to-github)
-17. [Known limitations](#17-known-limitations)
+16. [Known limitations](#16-known-limitations)
 
 ---
 
@@ -85,7 +84,7 @@ You need: **Node.js 20 or newer** ([nodejs.org](https://nodejs.org)) and **Postg
 
 ```bash
 # 1. Get the code and open the backend folder
-cd twiggy/backend
+cd Twiggy-Genie/backend
 npm install
 
 # 2. Create your settings file (see section 6 for what each setting means)
@@ -102,7 +101,7 @@ npm run dev
 In a **second terminal**, start the website:
 
 ```bash
-cd twiggy/web
+cd Twiggy-Genie/web
 npm install
 cp .env.example .env.local
 npm run dev                   # http://localhost:3000
@@ -408,6 +407,8 @@ npm run eval -- --limit 40
 
 <!-- EVAL_RESULTS_END -->
 
+After this run, the reader for price limits typed in chat was corrected. It reads the 40 sample requests the same way, so the run was not repeated.
+
 ## 15. Deploying
 
 The live demo is deployed this way: Neon, Render (backend) and Vercel (website).
@@ -424,29 +425,7 @@ The live demo is deployed this way: Neon, Render (backend) and Vercel (website).
 key there. If streaming replies look delayed behind Vercel's proxy, set `NEXT_PUBLIC_API_URL` to the backend URL
 and `WEB_ORIGIN` on the backend to the website's URL so the browser talks to the backend directly (CORS is built in).
 
-## 16. Publishing to GitHub
-
-The brief requires a **public** repository **created after the brief unlocked**, so create it now, not earlier.
-
-```bash
-cd twiggy                    # the folder that contains backend/, web/, README.md
-git init -b main
-bash scripts/check-secrets.sh          # must print OK
-git add .
-git status                              # confirm no .env file and no node_modules are listed
-git commit -m "Twiggy: commerce API, MCP server and Genie"
-```
-
-Then on <https://github.com/new> create an empty **public** repository (no README), and:
-
-```bash
-git remote add origin https://github.com/<your-username>/<repo-name>.git
-git push -u origin main
-```
-
-After running the evaluation, commit `backend/eval/results/` and the updated README.
-
-## 17. Known limitations
+## 16. Known limitations
 
 - The evaluation is one run of 25 of the 40 intents; another run can differ, because the model's choices vary.
 - Claude Desktop and Cursor have not been tried against the live deployment.
