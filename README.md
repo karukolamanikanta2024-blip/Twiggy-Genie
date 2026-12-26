@@ -427,7 +427,7 @@ and `WEB_ORIGIN` on the backend to the website's URL so the browser talks to the
 
 ## 16. Known limitations
 
-- The evaluation is one run of 25 of the 40 intents; another run can differ, because the model's choices vary.
+- The evaluation is one run of all 40 intents; another run can differ, because the model's choices vary.
 - Claude Desktop and Cursor have not been tried against the live deployment.
 - The free hosting sleeps when idle, and free Gemini, Neon and Render quotas can run out under heavy use.
 - Extra saved addresses have API routes but no web screen.
