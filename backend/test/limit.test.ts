@@ -27,6 +27,23 @@ describe('stated price limit', () => {
     expect(limitAfter('300 ke andar kuch spicy', null)).toBe(300);
   });
 
+  it.each([
+    ['spice level under 3', null],
+    ['arrives in under 1.5 hours', null],
+    ['within 30-minute delivery', null],
+    ['under 45 minutes', null],
+    ['rating under 5', null],
+    ['within 500 meters', null],
+    ['under 600 calories', null],
+    ['no more than 300', 300],
+    ['below Rs. 250', 250],
+    ['under ₹40', 40],
+    ['under 30 minutes and under 300', 300],
+    ['under 1,500 rupees', 1500],
+  ])('reads "%s"', (text, expected) => {
+    expect(limitAfter(text, null)).toBe(expected);
+  });
+
   it('keeps the cart as it was when an addition would go over', async () => {
     const user = await makeUser();
     const [dish] = await openBengaluruDishes();
@@ -39,7 +56,7 @@ describe('stated price limit', () => {
         { messages: [], state: newGateState(), userText, emit: () => {} },
       );
 
-    const refused = await turn(1, 'something under 10');
+    const refused = await turn(1, 'something under ₹10');
     expect(JSON.stringify(refused.messages)).toContain('OVER_STATED_LIMIT');
     expect((await items()).items).toEqual([]);
 

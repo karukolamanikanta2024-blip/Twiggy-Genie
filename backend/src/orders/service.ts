@@ -113,7 +113,16 @@ async function explainRejectedConfirmation(
   return new AppError(409, 'CONFIRMATION_INVALID', 'This confirmation cannot be used.');
 }
 
+/** Lets the simulator stop querying, so a serverless database can sleep while no order is in flight. */
+export const simulation = { hasWork: true };
+
 export async function placeOrder(user: CartUser, input: PlaceOrderInput, now = new Date()) {
+  const order = await createOrder(user, input, now);
+  simulation.hasWork = true;
+  return order;
+}
+
+async function createOrder(user: CartUser, input: PlaceOrderInput, now: Date) {
   return db.transaction(async (tx) => {
     // Everything below rolls back on any error, so a rejected attempt never burns the confirmation.
     const cart = await lockCart(tx, user.id);
@@ -299,6 +308,7 @@ export async function advanceActiveOrders(now = new Date()): Promise<number> {
     .select({ id: orders.id, userId: orders.userId })
     .from(orders)
     .where(notInArray(orders.status, ['DELIVERED', 'CANCELLED']));
+  if (active.length > 0) simulation.hasWork = true;
   let advanced = 0;
   for (const { id, userId } of active) {
     const before = await db.select({ status: orders.status }).from(orders).where(eq(orders.id, id));
