@@ -26,7 +26,7 @@ It has three parts that share one set of rules:
 | MCP endpoint | `https://twiggy-genie-as5o.onrender.com/mcp` (bearer token required, section 9) |
 | Test token | `POST https://twiggy-genie-as5o.onrender.com/api/eval/token` |
 
-**Test login:** `demo@twiggy.test` / `REPLACE_WITH_DEMO_PASSWORD` (a throwaway account for reviewers).
+**Test login:** `demoTwiggy@gmail.com` / `PASSWORD@123` (a throwaway account for reviewers).
 
 The backend runs on a free plan, so the first request after a quiet period can take about a minute.
 
@@ -41,7 +41,7 @@ The backend runs on a free plan, so the first request after a quiet period can t
 | M5 Guardrails in code | Done |
 | M6 Evals | Done, see section 14 (one run, 25 of 40 intents) |
 | G1 Streaming and tool trace | Done |
-| G2 Preference memory | Implemented, not checked by hand on the live site |
+| G2 Preference memory | Done |
 | G3 Live order tracking | Implemented (SSE) |
 | Bonus: Hinglish | Done |
 | Bonus: time and weather suggestions | Done |
