@@ -44,7 +44,7 @@ The backend runs on a free plan, so the first request after a quiet period can t
 | G2 Preference memory | Done |
 | G3 Live order tracking | Implemented (SSE) |
 | Bonus: Hinglish | Done |
-| Bonus: time and weather suggestions | Done |
+| Bonus: time and weather suggestions | Time works live. Weather works locally; on the live server it may be unavailable |
 | Bonus: voice ordering, group ordering | Not implemented |
 
 ## Try the bonus features
