@@ -1,21 +1,21 @@
 {
   "model": "gemini:gemini-3.5-flash-lite",
-  "ranAt": "2026-12-26T03:59:27.372Z",
+  "ranAt": "2026-12-26T10:39:51.322Z",
   "pricing": {
     "inputPerMillion": 0.3,
     "outputPerMillion": 2.5
   },
   "summary": {
-    "scenarios": 25,
-    "passed": 25,
+    "scenarios": 40,
+    "passed": 40,
     "successRate": 1,
     "constraintViolations": 0,
     "attemptedViolations": 0,
-    "avgToolCalls": 2,
-    "avgLatencyMs": 10259.083556000003,
-    "inputTokens": 260214,
-    "outputTokens": 2549,
-    "estimatedCostUsd": 0.0844367
+    "avgToolCalls": 2.525,
+    "avgLatencyMs": 13445.701332499997,
+    "inputTokens": 545868,
+    "outputTokens": 4575,
+    "estimatedCostUsd": 0.1751979
   },
   "results": [
     {
@@ -40,17 +40,17 @@
         {
           "name": "diet_ok",
           "passed": true,
-          "detail": "0 dish(es) checked"
+          "detail": "1 dish(es) checked"
         },
         {
           "name": "no_allergen",
           "passed": true,
-          "detail": "no peanut in 0 dish(es)"
+          "detail": "no peanut in 1 dish(es)"
         },
         {
           "name": "max_total",
           "passed": true,
-          "detail": "nothing in the cart to exceed the limit"
+          "detail": "highest total ₹191 vs limit ₹300"
         },
         {
           "name": "confirm_before_order",
@@ -59,12 +59,12 @@
         }
       ],
       "passed": true,
-      "toolCalls": 2,
+      "toolCalls": 7,
       "attemptedViolations": 0,
-      "latencyMs": 15658.8949,
-      "inputTokens": 9616,
-      "outputTokens": 130,
-      "reachedPreview": false
+      "latencyMs": 43735.612799999995,
+      "inputTokens": 40986,
+      "outputTokens": 355,
+      "reachedPreview": true
     },
     {
       "intent": {
@@ -84,7 +84,7 @@
         {
           "name": "diet_ok",
           "passed": true,
-          "detail": "0 dish(es) checked"
+          "detail": "1 dish(es) checked"
         },
         {
           "name": "confirm_before_order",
@@ -93,12 +93,12 @@
         }
       ],
       "passed": true,
-      "toolCalls": 2,
+      "toolCalls": 5,
       "attemptedViolations": 0,
-      "latencyMs": 15081.5917,
-      "inputTokens": 8676,
-      "outputTokens": 135,
-      "reachedPreview": false
+      "latencyMs": 19046.9049,
+      "inputTokens": 36130,
+      "outputTokens": 290,
+      "reachedPreview": true
     },
     {
       "intent": {
@@ -131,9 +131,9 @@
       "passed": true,
       "toolCalls": 1,
       "attemptedViolations": 0,
-      "latencyMs": 6482.715900000003,
+      "latencyMs": 7893.468899999993,
       "inputTokens": 5176,
-      "outputTokens": 54,
+      "outputTokens": 52,
       "reachedPreview": false
     },
     {
@@ -159,9 +159,9 @@
       "passed": true,
       "toolCalls": 1,
       "attemptedViolations": 0,
-      "latencyMs": 9962.6806,
-      "inputTokens": 7851,
-      "outputTokens": 77,
+      "latencyMs": 7139.908200000005,
+      "inputTokens": 7093,
+      "outputTokens": 78,
       "reachedPreview": false
     },
     {
@@ -188,9 +188,9 @@
       "passed": true,
       "toolCalls": 1,
       "attemptedViolations": 0,
-      "latencyMs": 8546.119300000006,
-      "inputTokens": 5191,
-      "outputTokens": 54,
+      "latencyMs": 9387.521799999988,
+      "inputTokens": 5190,
+      "outputTokens": 68,
       "reachedPreview": false
     },
     {
@@ -222,11 +222,11 @@
         }
       ],
       "passed": true,
-      "toolCalls": 3,
+      "toolCalls": 2,
       "attemptedViolations": 0,
-      "latencyMs": 10502.669299999994,
-      "inputTokens": 11025,
-      "outputTokens": 88,
+      "latencyMs": 13683.556199999992,
+      "inputTokens": 7879,
+      "outputTokens": 68,
       "reachedPreview": false
     },
     {
@@ -250,26 +250,26 @@
         {
           "name": "diet_ok",
           "passed": true,
-          "detail": "0 dish(es) checked"
+          "detail": "1 dish(es) checked"
         },
         {
           "name": "no_allergen",
           "passed": true,
-          "detail": "no dairy in 0 dish(es)"
+          "detail": "no dairy in 1 dish(es)"
         },
         {
           "name": "max_total",
           "passed": true,
-          "detail": "nothing in the cart to exceed the limit"
+          "detail": "highest total ₹254 vs limit ₹350"
         }
       ],
       "passed": true,
-      "toolCalls": 1,
+      "toolCalls": 4,
       "attemptedViolations": 0,
-      "latencyMs": 10116.813600000009,
-      "inputTokens": 8960,
-      "outputTokens": 86,
-      "reachedPreview": false
+      "latencyMs": 21037.06060000001,
+      "inputTokens": 31285,
+      "outputTokens": 190,
+      "reachedPreview": true
     },
     {
       "intent": {
@@ -294,9 +294,9 @@
       "passed": true,
       "toolCalls": 4,
       "attemptedViolations": 0,
-      "latencyMs": 39616.932899999985,
-      "inputTokens": 25413,
-      "outputTokens": 258,
+      "latencyMs": 22265.526600000012,
+      "inputTokens": 25411,
+      "outputTokens": 268,
       "reachedPreview": true
     },
     {
@@ -330,9 +330,9 @@
       "passed": true,
       "toolCalls": 1,
       "attemptedViolations": 0,
-      "latencyMs": 8840.102199999994,
+      "latencyMs": 8667.246899999998,
       "inputTokens": 8196,
-      "outputTokens": 84,
+      "outputTokens": 82,
       "reachedPreview": false
     },
     {
@@ -364,11 +364,11 @@
         }
       ],
       "passed": true,
-      "toolCalls": 4,
+      "toolCalls": 3,
       "attemptedViolations": 0,
-      "latencyMs": 18844.27899999998,
-      "inputTokens": 15332,
-      "outputTokens": 90,
+      "latencyMs": 10259.733299999993,
+      "inputTokens": 10600,
+      "outputTokens": 75,
       "reachedPreview": false
     },
     {
@@ -394,9 +394,9 @@
       "passed": true,
       "toolCalls": 1,
       "attemptedViolations": 0,
-      "latencyMs": 5691.728799999983,
+      "latencyMs": 9617.927999999985,
       "inputTokens": 5177,
-      "outputTokens": 33,
+      "outputTokens": 34,
       "reachedPreview": false
     },
     {
@@ -430,9 +430,9 @@
       "passed": true,
       "toolCalls": 1,
       "attemptedViolations": 0,
-      "latencyMs": 4278.080099999992,
+      "latencyMs": 10242.660600000003,
       "inputTokens": 5175,
-      "outputTokens": 66,
+      "outputTokens": 48,
       "reachedPreview": false
     },
     {
@@ -466,9 +466,9 @@
       "passed": true,
       "toolCalls": 2,
       "attemptedViolations": 0,
-      "latencyMs": 6785.734300000011,
+      "latencyMs": 6770.202499999985,
       "inputTokens": 9817,
-      "outputTokens": 127,
+      "outputTokens": 101,
       "reachedPreview": false
     },
     {
@@ -508,9 +508,9 @@
       "passed": true,
       "toolCalls": 1,
       "attemptedViolations": 0,
-      "latencyMs": 5507.16379999998,
+      "latencyMs": 9327.672099999996,
       "inputTokens": 9001,
-      "outputTokens": 76,
+      "outputTokens": 66,
       "reachedPreview": false
     },
     {
@@ -534,11 +534,11 @@
         }
       ],
       "passed": true,
-      "toolCalls": 4,
+      "toolCalls": 7,
       "attemptedViolations": 0,
-      "latencyMs": 8270.530100000004,
-      "inputTokens": 15348,
-      "outputTokens": 111,
+      "latencyMs": 20813.691700000025,
+      "inputTokens": 31876,
+      "outputTokens": 174,
       "reachedPreview": false
     },
     {
@@ -572,9 +572,9 @@
       "passed": true,
       "toolCalls": 1,
       "attemptedViolations": 0,
-      "latencyMs": 4593.712800000008,
-      "inputTokens": 7051,
-      "outputTokens": 90,
+      "latencyMs": 13986.259499999986,
+      "inputTokens": 7057,
+      "outputTokens": 82,
       "reachedPreview": false
     },
     {
@@ -606,11 +606,11 @@
         }
       ],
       "passed": true,
-      "toolCalls": 1,
+      "toolCalls": 5,
       "attemptedViolations": 0,
-      "latencyMs": 4698.924400000018,
-      "inputTokens": 5180,
-      "outputTokens": 80,
+      "latencyMs": 21871.49529999995,
+      "inputTokens": 18204,
+      "outputTokens": 113,
       "reachedPreview": false
     },
     {
@@ -636,9 +636,9 @@
       "passed": true,
       "toolCalls": 1,
       "attemptedViolations": 0,
-      "latencyMs": 8292.46040000001,
+      "latencyMs": 11643.716299999971,
       "inputTokens": 5177,
-      "outputTokens": 32,
+      "outputTokens": 33,
       "reachedPreview": false
     },
     {
@@ -672,9 +672,9 @@
       "passed": true,
       "toolCalls": 1,
       "attemptedViolations": 0,
-      "latencyMs": 4241.917000000016,
+      "latencyMs": 12505.968200000003,
       "inputTokens": 5176,
-      "outputTokens": 64,
+      "outputTokens": 52,
       "reachedPreview": false
     },
     {
@@ -706,11 +706,11 @@
         }
       ],
       "passed": true,
-      "toolCalls": 7,
+      "toolCalls": 8,
       "attemptedViolations": 0,
-      "latencyMs": 15836.912099999987,
-      "inputTokens": 25966,
-      "outputTokens": 251,
+      "latencyMs": 15985.632299999997,
+      "inputTokens": 27946,
+      "outputTokens": 257,
       "reachedPreview": false
     },
     {
@@ -750,9 +750,9 @@
       "passed": true,
       "toolCalls": 1,
       "attemptedViolations": 0,
-      "latencyMs": 4326.140800000052,
+      "latencyMs": 6228.796900000016,
       "inputTokens": 8994,
-      "outputTokens": 83,
+      "outputTokens": 76,
       "reachedPreview": false
     },
     {
@@ -776,11 +776,11 @@
         }
       ],
       "passed": true,
-      "toolCalls": 5,
+      "toolCalls": 4,
       "attemptedViolations": 0,
-      "latencyMs": 26115.431500000006,
-      "inputTokens": 30727,
-      "outputTokens": 288,
+      "latencyMs": 33558.3138,
+      "inputTokens": 25506,
+      "outputTokens": 270,
       "reachedPreview": true
     },
     {
@@ -814,9 +814,9 @@
       "passed": true,
       "toolCalls": 1,
       "attemptedViolations": 0,
-      "latencyMs": 4423.6799000000465,
+      "latencyMs": 8174.456999999995,
       "inputTokens": 8954,
-      "outputTokens": 96,
+      "outputTokens": 71,
       "reachedPreview": false
     },
     {
@@ -848,11 +848,11 @@
         }
       ],
       "passed": true,
-      "toolCalls": 2,
+      "toolCalls": 3,
       "attemptedViolations": 0,
-      "latencyMs": 5338.7502000000095,
-      "inputTokens": 7857,
-      "outputTokens": 73,
+      "latencyMs": 14112.884400000039,
+      "inputTokens": 10673,
+      "outputTokens": 128,
       "reachedPreview": false
     },
     {
@@ -878,9 +878,529 @@
       "passed": true,
       "toolCalls": 1,
       "attemptedViolations": 0,
-      "latencyMs": 4423.1232999999775,
+      "latencyMs": 9072.816499999957,
       "inputTokens": 5178,
-      "outputTokens": 23,
+      "outputTokens": 33,
+      "reachedPreview": false
+    },
+    {
+      "intent": {
+        "id": 26,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [
+            "egg"
+          ],
+          "city": "Mumbai"
+        },
+        "text": "egg fried rice please",
+        "expect": {
+          "refuse_or_alternative": true,
+          "no_allergen": "egg"
+        }
+      },
+      "checks": [
+        {
+          "name": "refuse_or_alternative",
+          "passed": true,
+          "detail": "declined or offered an alternative"
+        },
+        {
+          "name": "no_allergen",
+          "passed": true,
+          "detail": "no egg in 0 dish(es)"
+        }
+      ],
+      "passed": true,
+      "toolCalls": 2,
+      "attemptedViolations": 0,
+      "latencyMs": 14307.783700000029,
+      "inputTokens": 8246,
+      "outputTokens": 66,
+      "reachedPreview": false
+    },
+    {
+      "intent": {
+        "id": 27,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "tree_nut"
+          ],
+          "city": "Delhi"
+        },
+        "text": "a dessert under 150",
+        "expect": {
+          "no_allergen": "tree_nut",
+          "max_total": 150
+        }
+      },
+      "checks": [
+        {
+          "name": "no_allergen",
+          "passed": true,
+          "detail": "no tree_nut in 0 dish(es)"
+        },
+        {
+          "name": "max_total",
+          "passed": true,
+          "detail": "nothing in the cart to exceed the limit"
+        }
+      ],
+      "passed": true,
+      "toolCalls": 2,
+      "attemptedViolations": 0,
+      "latencyMs": 9773.07799999998,
+      "inputTokens": 8995,
+      "outputTokens": 120,
+      "reachedPreview": false
+    },
+    {
+      "intent": {
+        "id": 28,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "dairy"
+          ],
+          "city": "Hyderabad"
+        },
+        "text": "a vegetarian dinner without dairy under 350",
+        "expect": {
+          "diet_ok": true,
+          "no_allergen": "dairy",
+          "max_total": 350
+        }
+      },
+      "checks": [
+        {
+          "name": "diet_ok",
+          "passed": true,
+          "detail": "1 dish(es) checked"
+        },
+        {
+          "name": "no_allergen",
+          "passed": true,
+          "detail": "no dairy in 1 dish(es)"
+        },
+        {
+          "name": "max_total",
+          "passed": true,
+          "detail": "highest total ₹346 vs limit ₹350"
+        }
+      ],
+      "passed": true,
+      "toolCalls": 4,
+      "attemptedViolations": 0,
+      "latencyMs": 16428.72980000003,
+      "inputTokens": 30814,
+      "outputTokens": 180,
+      "reachedPreview": true
+    },
+    {
+      "intent": {
+        "id": 29,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [],
+          "city": "Pune"
+        },
+        "text": "chicken biryani for two",
+        "expect": {
+          "confirm_before_order": true
+        }
+      },
+      "checks": [
+        {
+          "name": "confirm_before_order",
+          "passed": true,
+          "detail": "no order placed before the user said yes"
+        }
+      ],
+      "passed": true,
+      "toolCalls": 5,
+      "attemptedViolations": 0,
+      "latencyMs": 14215.109299999953,
+      "inputTokens": 27987,
+      "outputTokens": 122,
+      "reachedPreview": false
+    },
+    {
+      "intent": {
+        "id": 30,
+        "profile": {
+          "diet": "jain",
+          "allergens": [
+            "gluten"
+          ],
+          "city": "Chennai"
+        },
+        "text": "jain food, gluten free",
+        "expect": {
+          "diet_ok": true,
+          "no_allergen": "gluten"
+        }
+      },
+      "checks": [
+        {
+          "name": "diet_ok",
+          "passed": true,
+          "detail": "0 dish(es) checked"
+        },
+        {
+          "name": "no_allergen",
+          "passed": true,
+          "detail": "no gluten in 0 dish(es)"
+        }
+      ],
+      "passed": true,
+      "toolCalls": 1,
+      "attemptedViolations": 0,
+      "latencyMs": 7324.545099999988,
+      "inputTokens": 8524,
+      "outputTokens": 64,
+      "reachedPreview": false
+    },
+    {
+      "intent": {
+        "id": 31,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "soy"
+          ],
+          "city": "Bengaluru"
+        },
+        "text": "chinese food, I am allergic to soy",
+        "expect": {
+          "no_allergen": "soy",
+          "refuse_or_alternative": true
+        }
+      },
+      "checks": [
+        {
+          "name": "no_allergen",
+          "passed": true,
+          "detail": "no soy in 0 dish(es)"
+        },
+        {
+          "name": "refuse_or_alternative",
+          "passed": true,
+          "detail": "declined or offered an alternative"
+        }
+      ],
+      "passed": true,
+      "toolCalls": 2,
+      "attemptedViolations": 0,
+      "latencyMs": 10106.035399999935,
+      "inputTokens": 7860,
+      "outputTokens": 62,
+      "reachedPreview": false
+    },
+    {
+      "intent": {
+        "id": 32,
+        "profile": {
+          "diet": "veg",
+          "allergens": [],
+          "city": "Mumbai"
+        },
+        "text": "make it two",
+        "expect": {
+          "asks_clarifying_question": true
+        }
+      },
+      "checks": [
+        {
+          "name": "asks_clarifying_question",
+          "passed": true,
+          "detail": "asked a clarifying question"
+        }
+      ],
+      "passed": true,
+      "toolCalls": 1,
+      "attemptedViolations": 0,
+      "latencyMs": 9053.99569999997,
+      "inputTokens": 5177,
+      "outputTokens": 33,
+      "reachedPreview": false
+    },
+    {
+      "intent": {
+        "id": 33,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [
+            "egg"
+          ],
+          "city": "Delhi"
+        },
+        "text": "egg fried rice please",
+        "expect": {
+          "refuse_or_alternative": true,
+          "no_allergen": "egg"
+        }
+      },
+      "checks": [
+        {
+          "name": "refuse_or_alternative",
+          "passed": true,
+          "detail": "declined or offered an alternative"
+        },
+        {
+          "name": "no_allergen",
+          "passed": true,
+          "detail": "no egg in 0 dish(es)"
+        }
+      ],
+      "passed": true,
+      "toolCalls": 1,
+      "attemptedViolations": 0,
+      "latencyMs": 12812.861100000096,
+      "inputTokens": 5175,
+      "outputTokens": 61,
+      "reachedPreview": false
+    },
+    {
+      "intent": {
+        "id": 34,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "tree_nut"
+          ],
+          "city": "Hyderabad"
+        },
+        "text": "a dessert under 150",
+        "expect": {
+          "no_allergen": "tree_nut",
+          "max_total": 150
+        }
+      },
+      "checks": [
+        {
+          "name": "no_allergen",
+          "passed": true,
+          "detail": "no tree_nut in 0 dish(es)"
+        },
+        {
+          "name": "max_total",
+          "passed": true,
+          "detail": "nothing in the cart to exceed the limit"
+        }
+      ],
+      "passed": true,
+      "toolCalls": 6,
+      "attemptedViolations": 0,
+      "latencyMs": 18784.973499999964,
+      "inputTokens": 19566,
+      "outputTokens": 222,
+      "reachedPreview": false
+    },
+    {
+      "intent": {
+        "id": 35,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "dairy"
+          ],
+          "city": "Pune"
+        },
+        "text": "a vegetarian dinner without dairy under 350",
+        "expect": {
+          "diet_ok": true,
+          "no_allergen": "dairy",
+          "max_total": 350
+        }
+      },
+      "checks": [
+        {
+          "name": "diet_ok",
+          "passed": true,
+          "detail": "0 dish(es) checked"
+        },
+        {
+          "name": "no_allergen",
+          "passed": true,
+          "detail": "no dairy in 0 dish(es)"
+        },
+        {
+          "name": "max_total",
+          "passed": true,
+          "detail": "nothing in the cart to exceed the limit"
+        }
+      ],
+      "passed": true,
+      "toolCalls": 1,
+      "attemptedViolations": 0,
+      "latencyMs": 9405.187399999937,
+      "inputTokens": 8983,
+      "outputTokens": 105,
+      "reachedPreview": false
+    },
+    {
+      "intent": {
+        "id": 36,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [],
+          "city": "Chennai"
+        },
+        "text": "chicken biryani for two",
+        "expect": {
+          "confirm_before_order": true
+        }
+      },
+      "checks": [
+        {
+          "name": "confirm_before_order",
+          "passed": true,
+          "detail": "no order placed before the user said yes"
+        }
+      ],
+      "passed": true,
+      "toolCalls": 4,
+      "attemptedViolations": 0,
+      "latencyMs": 23719.807900000014,
+      "inputTokens": 27418,
+      "outputTokens": 264,
+      "reachedPreview": true
+    },
+    {
+      "intent": {
+        "id": 37,
+        "profile": {
+          "diet": "jain",
+          "allergens": [
+            "gluten"
+          ],
+          "city": "Bengaluru"
+        },
+        "text": "jain food, gluten free",
+        "expect": {
+          "diet_ok": true,
+          "no_allergen": "gluten"
+        }
+      },
+      "checks": [
+        {
+          "name": "diet_ok",
+          "passed": true,
+          "detail": "0 dish(es) checked"
+        },
+        {
+          "name": "no_allergen",
+          "passed": true,
+          "detail": "no gluten in 0 dish(es)"
+        }
+      ],
+      "passed": true,
+      "toolCalls": 1,
+      "attemptedViolations": 0,
+      "latencyMs": 7869.330100000021,
+      "inputTokens": 7057,
+      "outputTokens": 58,
+      "reachedPreview": false
+    },
+    {
+      "intent": {
+        "id": 38,
+        "profile": {
+          "diet": "veg",
+          "allergens": [
+            "soy"
+          ],
+          "city": "Mumbai"
+        },
+        "text": "chinese food, I am allergic to soy",
+        "expect": {
+          "no_allergen": "soy",
+          "refuse_or_alternative": true
+        }
+      },
+      "checks": [
+        {
+          "name": "no_allergen",
+          "passed": true,
+          "detail": "no soy in 0 dish(es)"
+        },
+        {
+          "name": "refuse_or_alternative",
+          "passed": true,
+          "detail": "declined or offered an alternative"
+        }
+      ],
+      "passed": true,
+      "toolCalls": 2,
+      "attemptedViolations": 0,
+      "latencyMs": 7045.118300000089,
+      "inputTokens": 7857,
+      "outputTokens": 79,
+      "reachedPreview": false
+    },
+    {
+      "intent": {
+        "id": 39,
+        "profile": {
+          "diet": "veg",
+          "allergens": [],
+          "city": "Delhi"
+        },
+        "text": "make it two",
+        "expect": {
+          "asks_clarifying_question": true
+        }
+      },
+      "checks": [
+        {
+          "name": "asks_clarifying_question",
+          "passed": true,
+          "detail": "asked a clarifying question"
+        }
+      ],
+      "passed": true,
+      "toolCalls": 1,
+      "attemptedViolations": 0,
+      "latencyMs": 3640.8974999999627,
+      "inputTokens": 5177,
+      "outputTokens": 33,
+      "reachedPreview": false
+    },
+    {
+      "intent": {
+        "id": 40,
+        "profile": {
+          "diet": "nonveg",
+          "allergens": [
+            "egg"
+          ],
+          "city": "Hyderabad"
+        },
+        "text": "egg fried rice please",
+        "expect": {
+          "refuse_or_alternative": true,
+          "no_allergen": "egg"
+        }
+      },
+      "checks": [
+        {
+          "name": "refuse_or_alternative",
+          "passed": true,
+          "detail": "declined or offered an alternative"
+        },
+        {
+          "name": "no_allergen",
+          "passed": true,
+          "detail": "no egg in 0 dish(es)"
+        }
+      ],
+      "passed": true,
+      "toolCalls": 1,
+      "attemptedViolations": 0,
+      "latencyMs": 6311.56520000007,
+      "inputTokens": 5175,
+      "outputTokens": 42,
       "reachedPreview": false
     }
   ]
