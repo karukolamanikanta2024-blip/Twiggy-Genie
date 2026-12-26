@@ -26,7 +26,7 @@ It has three parts that share one set of rules:
 | MCP endpoint | `https://twiggy-genie-as5o.onrender.com/mcp` (bearer token required, section 9) |
 | Test token | `POST https://twiggy-genie-as5o.onrender.com/api/eval/token` |
 
-**Test login:** `demo@twiggy.test` / `REPLACE_WITH_DEMO_PASSWORD` (a throwaway account for reviewers).
+**Test login:** `demoTwiggy@gmail.com` / `PASSWORD@123` (a throwaway account for reviewers).
 
 The backend runs on a free plan, so the first request after a quiet period can take about a minute.
 
@@ -36,12 +36,12 @@ The backend runs on a free plan, so the first request after a quiet period can t
 |---|---|
 | M1 Auth and profile | Done. Extra saved addresses are API only (no web screen) |
 | M2 Commerce API | Done |
-| M3 MCP server | Done, covered by automated tests with the official SDK. Claude Desktop, Cursor and Inspector not tried against the live deployment |
+| M3 MCP server | Done. Connected to the live server with MCP Inspector; listed all 8 tools and ran search |
 | M4 Genie agent | Done |
 | M5 Guardrails in code | Done |
 | M6 Evals | Done, see section 14 (one run, 25 of 40 intents) |
 | G1 Streaming and tool trace | Done |
-| G2 Preference memory | Implemented, not checked by hand on the live site |
+| G2 Preference memory | Done |
 | G3 Live order tracking | Implemented (SSE) |
 | Bonus: Hinglish | Done |
 | Bonus: time and weather suggestions | Done |
@@ -449,7 +449,7 @@ After running the evaluation, commit `backend/eval/results/` and the updated REA
 ## 17. Known limitations
 
 - The evaluation is one run of 25 of the 40 intents; another run can differ, because the model's choices vary.
-- Claude Desktop, Cursor and MCP Inspector have not been tried against the live deployment.
+- Claude Desktop and Cursor have not been tried against the live deployment.
 - The free hosting sleeps when idle, and free Gemini, Neon and Render quotas can run out under heavy use.
 - Extra saved addresses have API routes but no web screen.
 - Restaurant opening hours are ignored: `is_open` is the single source of truth.
